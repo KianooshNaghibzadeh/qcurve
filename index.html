@@ -3,296 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QCurve Analytics · Lipidomics, multi-omics and Raman data analysis, Toronto</title>
-<meta name="description" content="Independent QC and analysis for lipidomics, metabolomics and Raman spectroscopy data. Analysis only, fixed quotes, reproducible reports. Based in Toronto.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B5D50'/%3E%3Cpath d='M6 21c5 0 6-11 10-11s5 11 10 11' fill='none' stroke='%23F7F6F2' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>QCurve Analytics | Lipidomics, multi-omics and Raman data analysis</title>
+<meta name="description" content="Independent quality control and statistical analysis of lipidomics, metabolomics, multi-omics and Raman spectroscopy data. Based in Toronto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F7F6F2;--card:#FFFFFF;--ink:#1B1F1D;--muted:#5A5F59;--line:#DEDAD0;--teal:#0B5D50;--teal-d:#07463C;--rust:#B23C0E;--mint:#DDEDE8}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--teal)}a:hover{color:var(--teal-d)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
-.mono{font-family:"IBM Plex Mono",monospace}
-.kicker{font:500 12.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(34px,4.4vw,52px);font-weight:700}
-h2{font-size:clamp(28px,3.4vw,38px);font-weight:700}
-h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
-p{margin:0}
-.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:6px}
-.btn:hover{background:var(--teal-d);color:#fff}
-.link{font-weight:600;text-decoration-thickness:1px;text-underline-offset:4px}
-header{border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
-.brand span{color:var(--teal)}
-.nav nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
-.nav nav a{color:var(--ink);text-decoration:none}
-.nav nav a:hover{color:var(--teal)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-top:76px;padding-bottom:64px;align-items:center}
-.hero p.lead{font-size:20px;color:#3A3F3B;margin-top:22px;max-width:34ch}
-.hero .actions{display:flex;gap:18px;align-items:center;margin-top:30px;flex-wrap:wrap}
-.figure{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 22px 16px}
-.figure svg{width:100%;height:auto;display:block}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font:12px/1.4 "IBM Plex Mono",monospace;color:var(--muted)}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-.caption{font-size:13px;color:var(--muted);margin-top:10px}
-section{padding:80px 0;border-top:1px solid var(--line)}
-.head{display:grid;grid-template-columns:280px 1fr;gap:40px;margin-bottom:40px}
-.head p{color:var(--muted);max-width:60ch}
-.lines{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.line-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:30px;display:flex;flex-direction:column;gap:14px}
-.tag{align-self:flex-start;font:500 12px/1 "IBM Plex Mono",monospace;padding:6px 9px;border-radius:4px;background:var(--mint);color:var(--teal-d)}
-.tag.pilot{background:#F6E3D6;color:#8A2E0B}
-.line-card ul{margin:0;padding-left:18px;color:#3A3F3B}
-.line-card li{margin:4px 0}
-.line-card .inputs{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:16px}
-th,td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font:500 12.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:#FBFAF7}
-tr:last-child td{border-bottom:0}
-td.num{white-space:nowrap}
-td small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
-.note{font-size:14px;color:var(--muted);margin-top:14px;max-width:80ch}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s}
-.step{border-top:2px solid var(--ink);padding-top:16px}
-.step .n{font:500 13px "IBM Plex Mono",monospace;color:var(--teal)}
-.step h3{margin:6px 0 8px;font-size:18px}
-.step p{font-size:15.5px;color:#3A3F3B}
-.table-box{overflow-x:auto;border-radius:10px}
-.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.work article{border:1px solid var(--line);border-radius:10px;padding:26px;background:var(--card)}
-.work article p.desc{font-size:15.5px;color:#3A3F3B;margin-top:10px}
-.work .meta{font:12px/1.5 "IBM Plex Mono",monospace;color:var(--muted);margin-top:14px}
-.about{display:grid;grid-template-columns:1.2fr .8fr;gap:56px}
-.about p+p{margin-top:16px}
-.facts{border-left:2px solid var(--teal);padding-left:22px;font-size:15.5px;display:flex;flex-direction:column;gap:12px}
-.facts b{display:block;font:500 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-details{border-bottom:1px solid var(--line);padding:18px 0}
-details:first-of-type{border-top:1px solid var(--line)}
-summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:"IBM Plex Mono",monospace;color:var(--teal)}
-details[open] summary::after{content:"–"}
-details p{margin-top:10px;color:#3A3F3B;max-width:70ch}
-.contact{background:var(--ink);color:#EDEBE5;border-radius:12px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
-.contact h2{color:#fff}
-.contact p{color:#C9C7C0;margin-top:14px;max-width:48ch}
-.contact a.btn{background:#EDEBE5;color:var(--ink)}
-.contact a.btn:hover{background:#fff}
-.contact ul{list-style:none;margin:0;padding:0;font-size:15.5px}
-.contact li{padding:8px 0;border-bottom:1px solid #353B37}
-.contact li a{color:#9FD9C9}
-footer{padding:36px 0 48px;font-size:14px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (max-width:900px){
-.hero,.head,.lines,.about,.contact{grid-template-columns:1fr}
-.steps{grid-template-columns:1fr 1fr}
-.work{grid-template-columns:1fr}
-.hero{padding-top:48px;gap:36px}
-.contact{padding:36px 28px}
-}
-@media (max-width:560px){
-.steps{grid-template-columns:1fr}
-th,td{padding:12px 14px}
-.hide-sm{display:none}
-}
+body{margin:0;background:#fff;color:#222;font:17px/1.65 "Source Sans 3",Arial,sans-serif}
+a{color:#1a4f8b}
+a:hover{color:#0f3460}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#111;line-height:1.25}
+h1{font-size:34px;margin:0 0 16px}
+h2{font-size:26px;margin:0 0 18px}
+h3{font-size:19px;margin:22px 0 6px}
+p{margin:0 0 14px}
+header{border-bottom:1px solid #ddd}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:16px;padding-bottom:16px}
+.brand{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:21px;color:#111;text-decoration:none}
+.nav nav{display:flex;flex-wrap:wrap;gap:20px;font-size:16px}
+.nav nav a{color:#333;text-decoration:none}
+.nav nav a:hover{color:#1a4f8b;text-decoration:underline}
+.intro{padding-top:56px;padding-bottom:40px}
+.intro p.lead{font-size:19px;color:#333;max-width:680px}
+.btn{display:inline-block;background:#1a4f8b;color:#fff;text-decoration:none;padding:10px 18px;border-radius:3px;font-weight:600}
+.btn:hover{background:#0f3460;color:#fff}
+section{padding-top:44px;padding-bottom:44px;border-top:1px solid #e5e5e5}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border:1px solid #e5e5e5;padding:12px;background:#fff}
+figcaption{font-size:15px;color:#555;margin-top:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin:3px 0}
+.status{font-size:15px;color:#555;font-style:italic}
+table{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:12px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #e5e5e5;vertical-align:top}
+th{font-weight:600;border-bottom:2px solid #ccc}
+td small{display:block;color:#666;font-size:14.5px}
+.table-box{overflow-x:auto}
+.note{font-size:15px;color:#555}
+ol.steps{padding-left:22px;margin:0}
+ol.steps li{margin-bottom:10px}
+.about{display:grid;grid-template-columns:1.5fr 1fr;gap:40px}
+.facts p{margin-bottom:10px;font-size:16px}
+.facts b{font-weight:600}
+footer{border-top:1px solid #ddd;padding-top:24px;padding-bottom:40px;font-size:14.5px;color:#666}
+@media (max-width:760px){.cols,.about{grid-template-columns:1fr;gap:20px}h1{font-size:28px}}
 </style>
 </head>
 <body>
 <header>
 <div class="wrap nav">
-<a class="brand" href="#top">QCurve <span>Analytics</span></a>
+<a class="brand" href="#">QCurve Analytics</a>
 <nav aria-label="Main">
 <a href="#services">Services</a>
 <a href="#pricing">Pricing</a>
-<a href="#process">How it works</a>
+<a href="#process">Process</a>
 <a href="#work">Work</a>
 <a href="#about">About</a>
+<a href="#faq">FAQ</a>
 <a href="#contact">Contact</a>
 </nav>
 </div>
 </header>
 
-<main id="top">
-<div class="wrap hero">
-<div>
-<p class="kicker">Lipidomics · Multi-omics · Raman · Toronto</p>
-<h1 style="margin-top:16px">Rigorous, independent analysis of your lipidomics, multi-omics and Raman data.</h1>
+<main>
+<div class="wrap intro">
+<h1>Independent analysis of lipidomics, multi-omics and Raman data</h1>
 <p class="lead">QCurve Analytics provides quality control and statistical analysis for research groups and companies. You share your processed data; you receive a clear report, corrected data, and code that reproduces every result.</p>
-<div class="actions">
-<a class="btn" href="https://calendly.com/kianoosh_naghibzadeh">Book a free 20-minute call</a>
-<a class="link" href="#pricing">See starting prices</a>
+<p><a class="btn" href="https://calendly.com/kianoosh_naghibzadeh">Book a free 20-minute call</a>&nbsp;&nbsp; or see <a href="#pricing">starting prices</a></p>
 </div>
-</div>
-<figure class="figure" style="margin:0">
-<img src="figure.svg" alt="PCA of a simulated lipidomics dataset before and after batch correction, and a volcano plot of treated versus control lipids" style="width:100%;height:auto;display:block">
-<figcaption class="caption">Example on simulated data. Before correction, samples group by acquisition batch; after correction, they separate by treatment, and the volcano plot highlights the lipids that change (FDR &lt; 5%, |log<sub>2</sub> fold change| &gt; 0.5).</figcaption>
+
+<section id="example">
+<div class="wrap">
+<h2>An example of what a QC audit checks</h2>
+<figure>
+<img src="figure.svg" alt="Three panels: PCA before batch correction, PCA after batch correction, and a volcano plot of treated versus control lipids">
+<figcaption><b>Simulated lipidomics data (60 samples, 3 acquisition batches, 400 lipids).</b> (a) Before correction, samples group by acquisition batch rather than by treatment. (b) After batch correction, control and treated samples separate. (c) Volcano plot of treated versus control after correction; coloured points pass FDR &lt; 5% and |log<sub>2</sub> fold change| &gt; 0.5.</figcaption>
 </figure>
 </div>
+</section>
 
 <section id="services">
 <div class="wrap">
-<div class="head">
-<div><p class="kicker">Services</p><h2 style="margin-top:10px">Two service lines, one standard.</h2></div>
-<p>Analysis only: no samples are shipped. Every project gets the same treatment, whatever the instrument: look hard at data quality first, fix what can be fixed honestly, then answer the biological question with methods you can defend to a reviewer.</p>
-</div>
-<div class="lines">
-<article class="line-card">
-<span class="tag">Taking projects now</span>
+<h2>Services</h2>
+<p>All services are analysis only; no samples are shipped or measured. Each project begins with a careful assessment of data quality before any biological question is addressed.</p>
+<div class="cols">
+<div>
 <h3>QCurve Omics</h3>
-<p>Lipidomics and metabolomics, with multi-omics integration when a study has more than one layer.</p>
+<p class="status">Currently accepting projects</p>
+<p>Lipidomics and metabolomics, with multi-omics integration where a study has more than one data layer.</p>
 <ul>
-<li>QC sample drift correction, CV filtering, blank subtraction</li>
+<li>QC sample drift correction, CV filtering and blank subtraction</li>
 <li>Batch-effect diagnostics and correction, shown before and after</li>
 <li>Confounding, outlier and sample-swap checks</li>
 <li>Differential analysis with FDR control, lipid class and pathway context</li>
-<li>Biomarker study design, power, and leakage-free validation</li>
+<li>Biomarker study design, power analysis and leakage-free validation</li>
 </ul>
-<p class="inputs">Accepts feature tables from MS-DIAL, LipidSearch, XCMS, MZmine and vendor software, plus sample metadata with batch and run order.</p>
-</article>
-<article class="line-card">
-<span class="tag pilot">Pilot projects</span>
+<p class="note">Accepted inputs: feature tables from MS-DIAL, LipidSearch, XCMS, MZmine or vendor software, with sample metadata including batch and run order.</p>
+</div>
+<div>
 <h3>QCurve Spectral</h3>
+<p class="status">Pilot projects</p>
 <p>Raman and SERS spectra, from preprocessing to validated classification models.</p>
 <ul>
-<li>Cosmic-ray removal, baseline correction, normalization (SNV, MSC, vector)</li>
-<li>Spectral QC and replicate consistency</li>
-<li>Classification with patient-level cross-validation, so accuracy is not inflated</li>
-<li>Model interpretation: which spectral regions drive the call</li>
+<li>Cosmic-ray removal, baseline correction and normalization (SNV, MSC, vector)</li>
+<li>Spectral quality control and replicate consistency</li>
+<li>Classification with patient-level cross-validation</li>
+<li>Model interpretation: which spectral regions drive each prediction</li>
 <li>Inference pipelines your team can run on new spectra</li>
 </ul>
-<p class="inputs">Accepts exported spectra (CSV, TXT, SPC) with sample and patient identifiers.</p>
-</article>
+<p class="note">Accepted inputs: exported spectra (CSV, TXT, SPC) with sample and patient identifiers.</p>
+</div>
 </div>
 </div>
 </section>
 
 <section id="pricing">
 <div class="wrap">
-<div class="head">
-<div><p class="kicker">Pricing</p><h2 style="margin-top:10px">Fixed quotes, published starting points.</h2></div>
-<p>You get a written quote after a short call, and the price does not change unless the scope does. Academic and non-profit groups pay the lower rate.</p>
-</div>
+<h2>Pricing</h2>
+<p>Each project receives a written quote after an initial call, and the price remains fixed unless the scope changes. Academic and non-profit groups are charged the lower rate.</p>
 <div class="table-box"><table>
-<thead><tr><th>Service</th><th>Academic</th><th>Industry</th><th class="hide-sm">Typical turnaround</th></tr></thead>
+<thead><tr><th>Service</th><th>Academic</th><th>Industry</th><th>Typical turnaround</th></tr></thead>
 <tbody>
-<tr><td>QC and batch-effect audit<small>One dataset, up to 200 samples, written findings</small></td><td class="num">from $900</td><td class="num">from $1,800</td><td class="hide-sm">2 weeks</td></tr>
-<tr><td>Standard omics analysis<small>QC, normalization, statistics, figures, methods text</small></td><td class="num">from $2,200</td><td class="num">from $4,500</td><td class="hide-sm">3 to 4 weeks</td></tr>
-<tr><td>Raman / SERS modelling (pilot)<small>Preprocessing, validated classifier, interpretation</small></td><td class="num">quoted</td><td class="num">quoted</td><td class="hide-sm">4 to 6 weeks</td></tr>
-<tr><td>Biomarker study design and validation<small>Power, cross-validation design, external validation plan</small></td><td class="num">quoted</td><td class="num">quoted</td><td class="hide-sm">agreed per project</td></tr>
-<tr><td>Additional work<small>Beyond the agreed scope</small></td><td class="num">$50 / h</td><td class="num">$80 / h</td><td class="hide-sm">as needed</td></tr>
+<tr><td>QC and batch-effect audit<small>One dataset, up to 200 samples, written findings</small></td><td>from $900</td><td>from $1,800</td><td>2 weeks</td></tr>
+<tr><td>Standard omics analysis<small>QC, normalization, statistics, figures, methods text</small></td><td>from $2,200</td><td>from $4,500</td><td>3 to 4 weeks</td></tr>
+<tr><td>Raman / SERS modelling (pilot)<small>Preprocessing, validated classifier, interpretation</small></td><td>quoted</td><td>quoted</td><td>4 to 6 weeks</td></tr>
+<tr><td>Biomarker study design and validation<small>Power, cross-validation design, external validation plan</small></td><td>quoted</td><td>quoted</td><td>agreed per project</td></tr>
+<tr><td>Additional work<small>Beyond the agreed scope</small></td><td>$50 / hour</td><td>$80 / hour</td><td>as needed</td></tr>
 </tbody>
 </table></div>
-<p class="note">Prices in Canadian dollars, before applicable tax. Larger studies are quoted by sample count.</p>
+<p class="note">Prices are in Canadian dollars, before applicable taxes. Larger studies are quoted by sample count.</p>
 </div>
 </section>
 
 <section id="process">
 <div class="wrap">
-<div class="head">
-<div><p class="kicker">How it works</p><h2 style="margin-top:10px">Four steps, no surprises.</h2></div>
-<p>Most projects follow the same path. If something in the data changes the plan, you hear about it before any extra time is spent.</p>
-</div>
-<div class="steps">
-<div class="step"><span class="n">01</span><h3>A free 20-minute call</h3><p>Your study design, the question, what has already been done. I tell you honestly if the data can answer it.</p></div>
-<div class="step"><span class="n">02</span><h3>Quote and agreement</h3><p>Fixed scope and price, plus an NDA and data processing agreement if you need them.</p></div>
-<div class="step"><span class="n">03</span><h3>Analysis</h3><p>Versioned code, a frozen software environment, and early flags if QC turns up a problem.</p></div>
-<div class="step"><span class="n">04</span><h3>Delivery and walkthrough</h3><p>Report, corrected data, figures, methods text and code, then a call to go through the results.</p></div>
-</div>
+<h2>Process</h2>
+<ol class="steps">
+<li><b>A free 20-minute call.</b> We discuss your study design, your question and what has been done so far, and whether the data can answer it.</li>
+<li><b>Quote and agreement.</b> A fixed scope and price, with a non-disclosure agreement and data processing agreement where needed.</li>
+<li><b>Analysis.</b> Versioned code and a fixed software environment; any quality issue is raised with you early.</li>
+<li><b>Delivery and review.</b> Report, corrected data, figures, methods text and code, followed by a call to go through the results.</li>
+</ol>
 </div>
 </section>
 
 <section id="work">
 <div class="wrap">
-<div class="head">
-<div><p class="kicker">Work</p><h2 style="margin-top:10px">Pipelines behind the service.</h2></div>
-<p>The services are built on pipelines I already use in research. Details of unpublished studies stay confidential; the methods do not.</p>
-</div>
-<div class="work">
-<article>
-<p class="kicker">Lipidomics</p>
-<h3 style="margin-top:8px">Lipidomics analysis pipeline</h3>
-<p class="desc">Maintained for a lipidomics research group at the University of Manitoba, where I also train students to run it. Covers QC, normalization, statistics and pathway-level reporting.</p>
-<p class="meta">R · Python · LC-MS feature tables</p>
-</article>
-<article>
-<p class="kicker">Raman / SERS</p>
-<h3 style="margin-top:8px">Spectra-to-classifier pipeline</h3>
-<p class="desc">Preprocessing (baseline, cosmic rays, SNV and MSC normalization), dimensionality reduction and machine learning classification of plasma spectra, with a command-line inference tool for new samples.</p>
-<p class="meta">Python · scikit-learn · patient-level validation</p>
-</article>
-<article>
-<p class="kicker">Teaching</p>
-<h3 style="margin-top:8px">Omics Field Guide</h3>
-<p class="desc">An open learning site I wrote for researchers starting out in omics data analysis, now being adapted for use by a research group.</p>
-<p class="meta">Open resource · GitHub Pages</p>
-</article>
-</div>
+<h2>Pipelines behind the service</h2>
+<p>The services build on pipelines already used in research. Details of unpublished studies remain confidential.</p>
+<h3>Lipidomics analysis pipeline</h3>
+<p>Maintained for a lipidomics research group at the University of Manitoba, including training students to use it. Covers quality control, normalization, statistics and pathway-level reporting (R, Python).</p>
+<h3>Raman / SERS classification pipeline</h3>
+<p>Preprocessing (baseline correction, cosmic-ray removal, SNV and MSC normalization), dimensionality reduction and machine learning classification of plasma spectra, with a command-line tool for new samples (Python, scikit-learn).</p>
+<h3>Omics Field Guide</h3>
+<p>An open learning resource for researchers starting out in omics data analysis.</p>
 </div>
 </section>
 
 <section id="about">
 <div class="wrap about">
 <div>
-<p class="kicker">About</p>
-<h2 style="margin-top:10px;margin-bottom:22px">Hi, I'm Kianoosh.</h2>
-<p>I'm a bioinformatician and PhD student in Biomedical Engineering at Toronto Metropolitan University, working on multi-omics data analysis. Before that I did an MSc in Bioinformatics, building deep learning models for 3D OCT imaging, and a BSc in Cellular and Molecular Biology.</p>
-<p>QCurve exists for one problem: good experiments let down by analysis nobody had time to check. Batch effects mistaken for biology, accuracy inflated by data leakage, figures nobody can reproduce. Catching those is slow, careful work, and it is what every project here starts with.</p>
-<p>You work directly with me, not an account manager.</p>
+<h2>About</h2>
+<p>QCurve Analytics is run by Kianoosh Naghibzadeh, a bioinformatician and PhD student in Biomedical Engineering at Toronto Metropolitan University, working on multi-omics data analysis. He holds an MSc in Bioinformatics, with a thesis on deep learning for 3D OCT imaging, and a BSc in Cellular and Molecular Biology.</p>
+<p>QCurve addresses a common problem: well-designed experiments whose analysis has not been independently checked. Batch effects mistaken for biology, accuracy inflated by data leakage and results that cannot be reproduced are all avoidable, and every project starts by looking for them.</p>
+<p>Clients work directly with Kianoosh throughout the project.</p>
 </div>
 <div class="facts">
-<div><b>Research</b>Multi-omics analysis (PhD, TMU); lipidomics bioinformatician, University of Manitoba</div>
-<div><b>Training</b>MSc Bioinformatics · BSc Cellular and Molecular Biology</div>
-<div><b>Profiles</b><a href="https://orcid.org/0000-0002-7423-7348">ORCID</a> · <a href="https://www.linkedin.com/in/kianooshnaghibzadeh">LinkedIn</a></div>
+<h3 style="margin-top:6px">Background</h3>
+<p><b>Research:</b> multi-omics analysis (PhD, TMU); lipidomics bioinformatician, University of Manitoba</p>
+<p><b>Education:</b> MSc Bioinformatics; BSc Cellular and Molecular Biology</p>
+<p><b>Profiles:</b> <a href="https://orcid.org/0000-0002-7423-7348">ORCID</a> · <a href="https://www.linkedin.com/in/kianooshnaghibzadeh">LinkedIn</a></p>
 </div>
 </div>
 </section>
 
 <section id="faq">
 <div class="wrap">
-<div class="head">
-<div><p class="kicker">FAQ</p><h2 style="margin-top:10px">Frequently asked questions</h2></div>
-<div>
-<details><summary>Do you also run samples or prepare them?</summary><p>QCurve provides data analysis only; samples are not shipped or measured. If your data has not yet been acquired, I would be glad to recommend suitable core facilities and to help plan the run order and QC injections, so that the resulting data is straightforward to analyze.</p></details>
-<details><summary>Are you able to sign a non-disclosure agreement?</summary><p>Certainly. I am happy to sign your NDA before any data is shared. Each project also includes a short data processing agreement describing how your data is stored, who can access it, and when it is deleted.</p></details>
-<details><summary>Who owns the results and the code?</summary><p>All deliverables belong to you, including the report, processed data, figures and the code used to produce them. Nothing is reused for any other purpose without your written permission.</p></details>
-<details><summary>How is my data handled after the project?</summary><p>During the project, your data is kept in a secure, encrypted environment. It is deleted 30 days after delivery, unless you would prefer a different retention period.</p></details>
-<details><summary>What happens if the data cannot answer my research question?</summary><p>I will let you know as early as possible, explain the reasons clearly, and suggest what additional data or design changes could address the question. My aim is to save you time and budget, and to make sure any conclusions you report are well supported.</p></details>
-<details><summary>How do we get started?</summary><p>Please book a free 20-minute call at a time that suits you. We will discuss your study and your questions, and you will then receive a written scope and a fixed quote.</p></details>
-</div>
-</div>
+<h2>Frequently asked questions</h2>
+<h3>Do you also run or prepare samples?</h3>
+<p>QCurve provides data analysis only; samples are not shipped or measured. If your data has not yet been acquired, I would be glad to recommend suitable core facilities and to help plan the run order and QC injections, so that the resulting data is straightforward to analyze.</p>
+<h3>Are you able to sign a non-disclosure agreement?</h3>
+<p>Certainly. I am happy to sign your NDA before any data is shared. Each project also includes a short data processing agreement describing how your data is stored, who can access it, and when it is deleted.</p>
+<h3>Who owns the results and the code?</h3>
+<p>All deliverables belong to you, including the report, processed data, figures and the code used to produce them. Nothing is reused for any other purpose without your written permission.</p>
+<h3>How is my data handled after the project?</h3>
+<p>During the project, your data is kept in a secure, encrypted environment. It is deleted 30 days after delivery, unless you would prefer a different retention period.</p>
+<h3>What happens if the data cannot answer my research question?</h3>
+<p>I will let you know as early as possible, explain the reasons clearly, and suggest what additional data or design changes could address the question.</p>
+<h3>How do we get started?</h3>
+<p>Please book a free 20-minute call at a time that suits you. We will discuss your study, and you will then receive a written scope and a fixed quote.</p>
 </div>
 </section>
 
-<section id="contact" style="border-top:0;padding-top:20px">
+<section id="contact">
 <div class="wrap">
-<div class="contact">
-<div>
-<p class="kicker" style="color:#9FA39D">Contact</p>
-<h2 style="margin-top:10px">Start with a free 20-minute call.</h2>
-<p>Pick a time that suits you and tell me about your dataset: the data type, roughly how many samples, and what you need answered. No cost and no obligation. You leave the call knowing whether your data can answer the question, and what a project would involve.</p>
-<p style="margin-top:26px"><a class="btn" href="https://calendly.com/kianoosh_naghibzadeh">Book a free 20-minute call</a></p>
-</div>
-<ul>
-<li>Based in Toronto, working with groups across Canada and beyond</li>
-<li>Analysis only, research use</li>
-<li>Prefer to write first? <a href="https://www.linkedin.com/in/kianooshnaghibzadeh">Message me on LinkedIn</a></li>
-<li><a href="https://orcid.org/0000-0002-7423-7348">ORCID 0000-0002-7423-7348</a></li>
-</ul>
-</div>
+<h2>Contact</h2>
+<p>The simplest way to begin is a free 20-minute call. Please include the data type, the approximate number of samples and the question you would like answered.</p>
+<p><a class="btn" href="https://calendly.com/kianoosh_naghibzadeh">Book a free 20-minute call</a></p>
+<p class="note">Prefer to write first? Send a message on <a href="https://www.linkedin.com/in/kianooshnaghibzadeh">LinkedIn</a>. Based in Toronto, working with groups across Canada and internationally.</p>
 </div>
 </section>
 </main>
 
 <footer>
 <div class="wrap">
-<span>© 2026 QCurve Analytics · Toronto, Ontario</span>
-<span>QCurve Analytics is an independent service. Affiliations are listed for background and do not imply endorsement.</span>
+<p>© 2026 QCurve Analytics, Toronto, Ontario. QCurve Analytics is an independent service; affiliations are listed for background and do not imply endorsement.</p>
 </div>
 </footer>
 </body>
