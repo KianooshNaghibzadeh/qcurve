@@ -19,7 +19,7 @@ a{color:var(--teal)}a:hover{color:var(--teal-d)}
 .mono{font-family:"IBM Plex Mono",monospace}
 .kicker{font:500 12.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(38px,5.4vw,62px);font-weight:700}
+h1{font-size:clamp(34px,4.4vw,52px);font-weight:700}
 h2{font-size:clamp(28px,3.4vw,38px);font-weight:700}
 h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
 p{margin:0}
@@ -33,7 +33,7 @@ header{border-bottom:1px solid var(--line)}
 .nav nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
 .nav nav a{color:var(--ink);text-decoration:none}
 .nav nav a:hover{color:var(--teal)}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;padding-top:76px;padding-bottom:64px;align-items:center}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding-top:76px;padding-bottom:64px;align-items:center}
 .hero p.lead{font-size:20px;color:#3A3F3B;margin-top:22px;max-width:34ch}
 .hero .actions{display:flex;gap:18px;align-items:center;margin-top:30px;flex-wrap:wrap}
 .figure{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 22px 16px}
@@ -122,165 +122,16 @@ th,td{padding:12px 14px}
 <div class="wrap hero">
 <div>
 <p class="kicker">Lipidomics · Multi-omics · Raman · Toronto</p>
-<h1 style="margin-top:16px">Your data, checked properly before anyone else sees it.</h1>
-<p class="lead">I run independent QC and statistical analysis on lipidomics, metabolomics and Raman data. You send the processed tables; you get back a clear report, corrected data, and code that reproduces every number.</p>
+<h1 style="margin-top:16px">Rigorous, independent analysis of your lipidomics, multi-omics and Raman data.</h1>
+<p class="lead">QCurve Analytics provides quality control and statistical analysis for research groups and companies. You share your processed data; you receive a clear report, corrected data, and code that reproduces every result.</p>
 <div class="actions">
 <a class="btn" href="https://calendly.com/kianoosh_naghibzadeh">Book a free 20-minute call</a>
 <a class="link" href="#pricing">See starting prices</a>
 </div>
 </div>
 <figure class="figure" style="margin:0">
-<svg viewBox="0 0 500 250" role="img" aria-labelledby="figtitle" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
-<title id="figtitle">PCA of a simulated lipidomics dataset before and after batch correction</title>
-<g transform="translate(0,0)">
-<rect x="0" y="22" width="230" height="200" fill="none" stroke="#D8D4CA"/>
-<text x="0" y="12" font-size="12" font-weight="600" fill="#1B1F1D">Before</text>
-<text x="230" y="12" font-size="11" text-anchor="end" fill="#6B6F69">batch dominates PC1</text>
-<line x1="115.0" y1="22" x2="115.0" y2="222" stroke="#ECE8DF"/><line x1="0" y1="122.0" x2="230" y2="122.0" stroke="#ECE8DF"/>
-<circle cx="49.5" cy="93.3" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="52.4" cy="95.7" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="46.9" cy="105.5" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="41.1" cy="96.9" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="45.2" cy="90.1" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="40.1" cy="109.5" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="50.1" cy="101.0" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="62.3" cy="114.8" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="44.8" cy="108.9" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="43.7" cy="114.1" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="54.2" cy="98.9" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="75.4" cy="95.8" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="90.1" cy="78.1" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="89.1" cy="95.8" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="85.8" cy="88.5" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="63.6" cy="79.8" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="82.4" cy="93.7" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="87.0" cy="89.3" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="88.6" cy="87.1" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="73.0" cy="87.6" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="83.0" cy="99.8" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="78.2" cy="87.5" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<rect x="111.9" y="154.4" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="84.3" y="161.6" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="107.2" y="154.6" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="100.2" y="147.3" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="92.9" y="167.4" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="118.0" y="159.0" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="106.3" y="165.3" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="87.6" y="159.7" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="99.8" y="172.2" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="104.5" y="166.4" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="97.2" y="162.8" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="145.6" y="156.0" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="147.9" y="154.9" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="124.5" y="138.0" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="129.5" y="156.6" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="143.2" y="155.4" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="118.1" y="149.2" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="132.7" y="153.6" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="136.2" y="154.4" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="149.0" y="163.1" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="143.6" y="152.7" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="134.0" y="156.7" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<path d="M151.4 122.5 L155.4 129.6 L147.4 129.6Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M146.5 106.1 L150.5 113.1 L142.5 113.1Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M140.2 111.8 L144.2 118.8 L136.2 118.8Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M146.7 101.6 L150.7 108.6 L142.7 108.6Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M137.1 81.9 L141.1 88.9 L133.1 88.9Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M150.4 111.1 L154.4 118.1 L146.4 118.1Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M140.3 109.1 L144.3 116.1 L136.3 116.1Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M145.9 101.3 L149.9 108.3 L141.9 108.3Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M128.1 98.5 L132.1 105.5 L124.1 105.5Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M143.7 104.8 L147.7 111.8 L139.7 111.8Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M124.3 105.2 L128.3 112.2 L120.3 112.2Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M185.0 100.4 L189.0 107.4 L181.0 107.4Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M183.3 95.9 L187.3 102.9 L179.3 102.9Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M168.5 113.8 L172.5 120.8 L164.5 120.8Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M177.6 105.5 L181.6 112.5 L173.6 112.5Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M178.7 91.3 L182.7 98.3 L174.7 98.3Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M168.4 115.0 L172.4 122.0 L164.4 122.0Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M180.8 86.7 L184.8 93.7 L176.8 93.7Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M170.2 111.3 L174.2 118.3 L166.2 118.3Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M187.6 87.5 L191.6 94.5 L183.6 94.5Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M180.2 102.8 L184.2 109.8 L176.2 109.8Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M179.3 87.4 L183.3 94.4 L175.3 94.4Z" fill="#C2410C" fill-opacity=".55"/>
-<text x="115.0" y="238" font-size="10.5" text-anchor="middle" fill="#6B6F69">PC1</text>
-</g>
-<g transform="translate(270,0)">
-<rect x="0" y="22" width="230" height="200" fill="none" stroke="#D8D4CA"/>
-<text x="0" y="12" font-size="12" font-weight="600" fill="#1B1F1D">After</text>
-<text x="230" y="12" font-size="11" text-anchor="end" fill="#6B6F69">biology separates</text>
-<line x1="115.0" y1="22" x2="115.0" y2="222" stroke="#ECE8DF"/><line x1="0" y1="122.0" x2="230" y2="122.0" stroke="#ECE8DF"/>
-<circle cx="97.2" cy="133.8" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="81.4" cy="132.2" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="107.9" cy="138.4" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="109.7" cy="114.3" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="95.4" cy="127.7" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="93.4" cy="117.0" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="94.4" cy="126.1" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="86.7" cy="132.8" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="106.4" cy="129.3" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="90.9" cy="131.6" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="95.5" cy="126.1" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
-<circle cx="130.4" cy="123.8" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="131.2" cy="134.5" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="120.9" cy="110.8" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="126.4" cy="117.9" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="149.7" cy="117.1" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="127.6" cy="124.9" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="123.9" cy="113.5" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="137.3" cy="122.9" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="147.4" cy="119.2" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="120.2" cy="128.3" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<circle cx="132.1" cy="129.3" r="3.6" fill="#C2410C" fill-opacity=".85"/>
-<rect x="105.4" y="116.4" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="87.9" y="119.3" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="95.5" y="128.3" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="92.4" y="136.1" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="88.5" y="113.9" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="87.9" y="113.7" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="98.7" y="124.2" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="89.8" y="117.8" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="91.2" y="115.5" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="92.9" y="115.0" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="103.8" y="114.1" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
-<rect x="126.3" y="124.1" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="145.1" y="114.6" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="118.8" y="106.5" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="138.9" y="130.2" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="135.4" y="134.5" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="139.0" y="112.0" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="148.6" y="114.1" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="144.8" y="116.8" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="119.8" y="114.1" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="114.7" y="122.7" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<rect x="138.5" y="128.9" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
-<path d="M94.4 129.7 L98.4 136.7 L90.4 136.7Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M86.7 118.9 L90.7 125.9 L82.7 125.9Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M80.3 119.0 L84.3 126.0 L76.3 126.0Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M100.8 103.0 L104.8 110.0 L96.8 110.0Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M95.4 135.5 L99.4 142.5 L91.4 142.5Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M99.9 113.8 L103.9 120.8 L95.9 120.8Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M86.6 123.1 L90.6 130.1 L82.6 130.1Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M89.7 122.4 L93.7 129.4 L85.7 129.4Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M86.5 136.0 L90.5 143.0 L82.5 143.0Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M87.5 126.6 L91.5 133.6 L83.5 133.6Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M97.9 115.2 L101.9 122.2 L93.9 122.2Z" fill="#0B5D50" fill-opacity=".55"/>
-<path d="M133.2 113.3 L137.2 120.3 L129.2 120.3Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M134.8 124.9 L138.8 131.9 L130.8 131.9Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M131.2 122.7 L135.2 129.7 L127.2 129.7Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M145.0 103.0 L149.0 110.0 L141.0 110.0Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M133.8 112.2 L137.8 119.2 L129.8 119.2Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M113.0 113.3 L117.0 120.3 L109.0 120.3Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M127.4 114.3 L131.4 121.3 L123.4 121.3Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M115.2 113.4 L119.2 120.4 L111.2 120.4Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M103.1 106.1 L107.1 113.1 L99.1 113.1Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M129.0 108.5 L133.0 115.5 L125.0 115.5Z" fill="#C2410C" fill-opacity=".55"/>
-<path d="M146.7 111.7 L150.7 118.7 L142.7 118.7Z" fill="#C2410C" fill-opacity=".55"/>
-<text x="115.0" y="238" font-size="10.5" text-anchor="middle" fill="#6B6F69">PC1</text>
-</g>
-</svg>
-<div class="legend"><span><i class="dot" style="background:#0B5D50"></i>control</span><span><i class="dot" style="background:#C2410C"></i>treated</span><span>● ▢ ▲ three acquisition batches</span></div>
-<figcaption class="caption">What a batch effect looks like, and what correction should do. Simulated data, for illustration.</figcaption>
+<img src="figure.svg" alt="PCA of a simulated lipidomics dataset before and after batch correction, and a volcano plot of treated versus control lipids" style="width:100%;height:auto;display:block">
+<figcaption class="caption">Example on simulated data. Before correction, samples group by acquisition batch; after correction, they separate by treatment, and the volcano plot highlights the lipids that change (FDR &lt; 5%, |log<sub>2</sub> fold change| &gt; 0.5).</figcaption>
 </figure>
 </div>
 
