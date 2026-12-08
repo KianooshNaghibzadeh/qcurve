@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCurve Analytics · Lipidomics, multi-omics and Raman data analysis, Toronto</title>
+<meta name="description" content="Independent QC and analysis for lipidomics, metabolomics and Raman spectroscopy data. Analysis only, fixed quotes, reproducible reports. Based in Toronto.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B5D50'/%3E%3Cpath d='M6 21c5 0 6-11 10-11s5 11 10 11' fill='none' stroke='%23F7F6F2' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F7F6F2;--card:#FFFFFF;--ink:#1B1F1D;--muted:#5A5F59;--line:#DEDAD0;--teal:#0B5D50;--teal-d:#07463C;--rust:#B23C0E;--mint:#DDEDE8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}a:hover{color:var(--teal-d)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.kicker{font:500 12.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(38px,5.4vw,62px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:700}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:6px}
+.btn:hover{background:var(--teal-d);color:#fff}
+.link{font-weight:600;text-decoration-thickness:1px;text-underline-offset:4px}
+header{border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.brand span{color:var(--teal)}
+.nav nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+.nav nav a{color:var(--ink);text-decoration:none}
+.nav nav a:hover{color:var(--teal)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;padding-top:76px;padding-bottom:64px;align-items:center}
+.hero p.lead{font-size:20px;color:#3A3F3B;margin-top:22px;max-width:34ch}
+.hero .actions{display:flex;gap:18px;align-items:center;margin-top:30px;flex-wrap:wrap}
+.figure{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 22px 16px}
+.figure svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font:12px/1.4 "IBM Plex Mono",monospace;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.caption{font-size:13px;color:var(--muted);margin-top:10px}
+section{padding:80px 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:280px 1fr;gap:40px;margin-bottom:40px}
+.head p{color:var(--muted);max-width:60ch}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.line-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:30px;display:flex;flex-direction:column;gap:14px}
+.tag{align-self:flex-start;font:500 12px/1 "IBM Plex Mono",monospace;padding:6px 9px;border-radius:4px;background:var(--mint);color:var(--teal-d)}
+.tag.pilot{background:#F6E3D6;color:#8A2E0B}
+.line-card ul{margin:0;padding-left:18px;color:#3A3F3B}
+.line-card li{margin:4px 0}
+.line-card .inputs{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:16px}
+th,td{text-align:left;padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12.5px/1.4 "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:#FBFAF7}
+tr:last-child td{border-bottom:0}
+td.num{white-space:nowrap}
+td small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.note{font-size:14px;color:var(--muted);margin-top:14px;max-width:80ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:16px}
+.step .n{font:500 13px "IBM Plex Mono",monospace;color:var(--teal)}
+.step h3{margin:6px 0 8px;font-size:18px}
+.step p{font-size:15.5px;color:#3A3F3B}
+.table-box{overflow-x:auto;border-radius:10px}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.work article{border:1px solid var(--line);border-radius:10px;padding:26px;background:var(--card)}
+.work article p.desc{font-size:15.5px;color:#3A3F3B;margin-top:10px}
+.work .meta{font:12px/1.5 "IBM Plex Mono",monospace;color:var(--muted);margin-top:14px}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:56px}
+.about p+p{margin-top:16px}
+.facts{border-left:2px solid var(--teal);padding-left:22px;font-size:15.5px;display:flex;flex-direction:column;gap:12px}
+.facts b{display:block;font:500 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:"IBM Plex Mono",monospace;color:var(--teal)}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:#3A3F3B;max-width:70ch}
+.contact{background:var(--ink);color:#EDEBE5;border-radius:12px;padding:56px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
+.contact h2{color:#fff}
+.contact p{color:#C9C7C0;margin-top:14px;max-width:48ch}
+.contact a.btn{background:#EDEBE5;color:var(--ink)}
+.contact a.btn:hover{background:#fff}
+.contact ul{list-style:none;margin:0;padding:0;font-size:15.5px}
+.contact li{padding:8px 0;border-bottom:1px solid #353B37}
+.contact li a{color:#9FD9C9}
+footer{padding:36px 0 48px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:900px){
+.hero,.head,.lines,.about,.contact{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr 1fr}
+.work{grid-template-columns:1fr}
+.hero{padding-top:48px;gap:36px}
+.contact{padding:36px 28px}
+}
+@media (max-width:560px){
+.steps{grid-template-columns:1fr}
+th,td{padding:12px 14px}
+.hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap nav">
+<a class="brand" href="#top">QCurve <span>Analytics</span></a>
+<nav aria-label="Main">
+<a href="#services">Services</a>
+<a href="#pricing">Pricing</a>
+<a href="#process">How it works</a>
+<a href="#work">Work</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+</div>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<p class="kicker">Lipidomics · Multi-omics · Raman · Toronto</p>
+<h1 style="margin-top:16px">Your data, checked properly before anyone else sees it.</h1>
+<p class="lead">I run independent QC and statistical analysis on lipidomics, metabolomics and Raman data. You send the processed tables; you get back a clear report, corrected data, and code that reproduces every number.</p>
+<div class="actions">
+<a class="btn" href="#contact">Talk about your dataset</a>
+<a class="link" href="#pricing">See starting prices</a>
+</div>
+</div>
+<figure class="figure" style="margin:0">
+<svg viewBox="0 0 500 250" role="img" aria-labelledby="figtitle" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Mono, monospace">
+<title id="figtitle">PCA of a simulated lipidomics dataset before and after batch correction</title>
+<g transform="translate(0,0)">
+<rect x="0" y="22" width="230" height="200" fill="none" stroke="#D8D4CA"/>
+<text x="0" y="12" font-size="12" font-weight="600" fill="#1B1F1D">Before</text>
+<text x="230" y="12" font-size="11" text-anchor="end" fill="#6B6F69">batch dominates PC1</text>
+<line x1="115.0" y1="22" x2="115.0" y2="222" stroke="#ECE8DF"/><line x1="0" y1="122.0" x2="230" y2="122.0" stroke="#ECE8DF"/>
+<circle cx="49.5" cy="93.3" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="52.4" cy="95.7" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="46.9" cy="105.5" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="41.1" cy="96.9" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="45.2" cy="90.1" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="40.1" cy="109.5" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="50.1" cy="101.0" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="62.3" cy="114.8" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="44.8" cy="108.9" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="43.7" cy="114.1" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="54.2" cy="98.9" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="75.4" cy="95.8" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="90.1" cy="78.1" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="89.1" cy="95.8" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="85.8" cy="88.5" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="63.6" cy="79.8" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="82.4" cy="93.7" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="87.0" cy="89.3" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="88.6" cy="87.1" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="73.0" cy="87.6" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="83.0" cy="99.8" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="78.2" cy="87.5" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<rect x="111.9" y="154.4" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="84.3" y="161.6" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="107.2" y="154.6" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="100.2" y="147.3" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="92.9" y="167.4" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="118.0" y="159.0" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="106.3" y="165.3" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="87.6" y="159.7" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="99.8" y="172.2" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="104.5" y="166.4" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="97.2" y="162.8" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="145.6" y="156.0" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="147.9" y="154.9" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="124.5" y="138.0" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="129.5" y="156.6" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="143.2" y="155.4" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="118.1" y="149.2" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="132.7" y="153.6" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="136.2" y="154.4" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="149.0" y="163.1" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="143.6" y="152.7" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="134.0" y="156.7" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<path d="M151.4 122.5 L155.4 129.6 L147.4 129.6Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M146.5 106.1 L150.5 113.1 L142.5 113.1Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M140.2 111.8 L144.2 118.8 L136.2 118.8Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M146.7 101.6 L150.7 108.6 L142.7 108.6Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M137.1 81.9 L141.1 88.9 L133.1 88.9Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M150.4 111.1 L154.4 118.1 L146.4 118.1Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M140.3 109.1 L144.3 116.1 L136.3 116.1Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M145.9 101.3 L149.9 108.3 L141.9 108.3Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M128.1 98.5 L132.1 105.5 L124.1 105.5Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M143.7 104.8 L147.7 111.8 L139.7 111.8Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M124.3 105.2 L128.3 112.2 L120.3 112.2Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M185.0 100.4 L189.0 107.4 L181.0 107.4Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M183.3 95.9 L187.3 102.9 L179.3 102.9Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M168.5 113.8 L172.5 120.8 L164.5 120.8Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M177.6 105.5 L181.6 112.5 L173.6 112.5Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M178.7 91.3 L182.7 98.3 L174.7 98.3Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M168.4 115.0 L172.4 122.0 L164.4 122.0Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M180.8 86.7 L184.8 93.7 L176.8 93.7Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M170.2 111.3 L174.2 118.3 L166.2 118.3Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M187.6 87.5 L191.6 94.5 L183.6 94.5Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M180.2 102.8 L184.2 109.8 L176.2 109.8Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M179.3 87.4 L183.3 94.4 L175.3 94.4Z" fill="#C2410C" fill-opacity=".55"/>
+<text x="115.0" y="238" font-size="10.5" text-anchor="middle" fill="#6B6F69">PC1</text>
+</g>
+<g transform="translate(270,0)">
+<rect x="0" y="22" width="230" height="200" fill="none" stroke="#D8D4CA"/>
+<text x="0" y="12" font-size="12" font-weight="600" fill="#1B1F1D">After</text>
+<text x="230" y="12" font-size="11" text-anchor="end" fill="#6B6F69">biology separates</text>
+<line x1="115.0" y1="22" x2="115.0" y2="222" stroke="#ECE8DF"/><line x1="0" y1="122.0" x2="230" y2="122.0" stroke="#ECE8DF"/>
+<circle cx="97.2" cy="133.8" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="81.4" cy="132.2" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="107.9" cy="138.4" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="109.7" cy="114.3" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="95.4" cy="127.7" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="93.4" cy="117.0" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="94.4" cy="126.1" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="86.7" cy="132.8" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="106.4" cy="129.3" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="90.9" cy="131.6" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="95.5" cy="126.1" r="3.6" fill="#0B5D50" fill-opacity=".85"/>
+<circle cx="130.4" cy="123.8" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="131.2" cy="134.5" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="120.9" cy="110.8" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="126.4" cy="117.9" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="149.7" cy="117.1" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="127.6" cy="124.9" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="123.9" cy="113.5" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="137.3" cy="122.9" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="147.4" cy="119.2" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="120.2" cy="128.3" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<circle cx="132.1" cy="129.3" r="3.6" fill="#C2410C" fill-opacity=".85"/>
+<rect x="105.4" y="116.4" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="87.9" y="119.3" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="95.5" y="128.3" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="92.4" y="136.1" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="88.5" y="113.9" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="87.9" y="113.7" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="98.7" y="124.2" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="89.8" y="117.8" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="91.2" y="115.5" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="92.9" y="115.0" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="103.8" y="114.1" width="6.6" height="6.6" fill="none" stroke="#0B5D50" stroke-width="1.5"/>
+<rect x="126.3" y="124.1" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="145.1" y="114.6" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="118.8" y="106.5" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="138.9" y="130.2" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="135.4" y="134.5" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="139.0" y="112.0" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="148.6" y="114.1" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="144.8" y="116.8" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="119.8" y="114.1" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="114.7" y="122.7" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<rect x="138.5" y="128.9" width="6.6" height="6.6" fill="none" stroke="#C2410C" stroke-width="1.5"/>
+<path d="M94.4 129.7 L98.4 136.7 L90.4 136.7Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M86.7 118.9 L90.7 125.9 L82.7 125.9Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M80.3 119.0 L84.3 126.0 L76.3 126.0Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M100.8 103.0 L104.8 110.0 L96.8 110.0Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M95.4 135.5 L99.4 142.5 L91.4 142.5Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M99.9 113.8 L103.9 120.8 L95.9 120.8Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M86.6 123.1 L90.6 130.1 L82.6 130.1Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M89.7 122.4 L93.7 129.4 L85.7 129.4Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M86.5 136.0 L90.5 143.0 L82.5 143.0Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M87.5 126.6 L91.5 133.6 L83.5 133.6Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M97.9 115.2 L101.9 122.2 L93.9 122.2Z" fill="#0B5D50" fill-opacity=".55"/>
+<path d="M133.2 113.3 L137.2 120.3 L129.2 120.3Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M134.8 124.9 L138.8 131.9 L130.8 131.9Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M131.2 122.7 L135.2 129.7 L127.2 129.7Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M145.0 103.0 L149.0 110.0 L141.0 110.0Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M133.8 112.2 L137.8 119.2 L129.8 119.2Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M113.0 113.3 L117.0 120.3 L109.0 120.3Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M127.4 114.3 L131.4 121.3 L123.4 121.3Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M115.2 113.4 L119.2 120.4 L111.2 120.4Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M103.1 106.1 L107.1 113.1 L99.1 113.1Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M129.0 108.5 L133.0 115.5 L125.0 115.5Z" fill="#C2410C" fill-opacity=".55"/>
+<path d="M146.7 111.7 L150.7 118.7 L142.7 118.7Z" fill="#C2410C" fill-opacity=".55"/>
+<text x="115.0" y="238" font-size="10.5" text-anchor="middle" fill="#6B6F69">PC1</text>
+</g>
+</svg>
+<div class="legend"><span><i class="dot" style="background:#0B5D50"></i>control</span><span><i class="dot" style="background:#C2410C"></i>treated</span><span>● ▢ ▲ three acquisition batches</span></div>
+<figcaption class="caption">What a batch effect looks like, and what correction should do. Simulated data, for illustration.</figcaption>
+</figure>
+</div>
+
+<section id="services">
+<div class="wrap">
+<div class="head">
+<div><p class="kicker">Services</p><h2 style="margin-top:10px">Two service lines, one standard.</h2></div>
+<p>Analysis only: no samples are shipped. Every project gets the same treatment, whatever the instrument: look hard at data quality first, fix what can be fixed honestly, then answer the biological question with methods you can defend to a reviewer.</p>
+</div>
+<div class="lines">
+<article class="line-card">
+<span class="tag">Taking projects now</span>
+<h3>QCurve Omics</h3>
+<p>Lipidomics and metabolomics, with multi-omics integration when a study has more than one layer.</p>
+<ul>
+<li>QC sample drift correction, CV filtering, blank subtraction</li>
+<li>Batch-effect diagnostics and correction, shown before and after</li>
+<li>Confounding, outlier and sample-swap checks</li>
+<li>Differential analysis with FDR control, lipid class and pathway context</li>
+<li>Biomarker study design, power, and leakage-free validation</li>
+</ul>
+<p class="inputs">Accepts feature tables from MS-DIAL, LipidSearch, XCMS, MZmine and vendor software, plus sample metadata with batch and run order.</p>
+</article>
+<article class="line-card">
+<span class="tag pilot">Pilot projects</span>
+<h3>QCurve Spectral</h3>
+<p>Raman and SERS spectra, from preprocessing to validated classification models.</p>
+<ul>
+<li>Cosmic-ray removal, baseline correction, normalization (SNV, MSC, vector)</li>
+<li>Spectral QC and replicate consistency</li>
+<li>Classification with patient-level cross-validation, so accuracy is not inflated</li>
+<li>Model interpretation: which spectral regions drive the call</li>
+<li>Inference pipelines your team can run on new spectra</li>
+</ul>
+<p class="inputs">Accepts exported spectra (CSV, TXT, SPC) with sample and patient identifiers.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="pricing">
+<div class="wrap">
+<div class="head">
+<div><p class="kicker">Pricing</p><h2 style="margin-top:10px">Fixed quotes, published starting points.</h2></div>
+<p>You get a written quote after a short call, and the price does not change unless the scope does. Academic and non-profit groups pay the lower rate.</p>
+</div>
+<div class="table-box"><table>
+<thead><tr><th>Service</th><th>Academic</th><th>Industry</th><th class="hide-sm">Typical turnaround</th></tr></thead>
+<tbody>
+<tr><td>QC and batch-effect audit<small>One dataset, up to 200 samples, written findings</small></td><td class="num">from $900</td><td class="num">from $1,800</td><td class="hide-sm">2 weeks</td></tr>
+<tr><td>Standard omics analysis<small>QC, normalization, statistics, figures, methods text</small></td><td class="num">from $2,200</td><td class="num">from $4,500</td><td class="hide-sm">3 to 4 weeks</td></tr>
+<tr><td>Raman / SERS modelling (pilot)<small>Preprocessing, validated classifier, interpretation</small></td><td class="num">quoted</td><td class="num">quoted</td><td class="hide-sm">4 to 6 weeks</td></tr>
+<tr><td>Biomarker study design and validation<small>Power, cross-validation design, external validation plan</small></td><td class="num">quoted</td><td class="num">quoted</td><td class="hide-sm">agreed per project</td></tr>
+<tr><td>Additional work<small>Beyond the agreed scope</small></td><td class="num">$90 / h</td><td class="num">$175 / h</td><td class="hide-sm">as needed</td></tr>
+</tbody>
+</table></div>
+<p class="note">Prices in Canadian dollars, before applicable tax. Larger studies are quoted by sample count.</p>
+</div>
+</section>
+
+<section id="process">
+<div class="wrap">
+<div class="head">
+<div><p class="kicker">How it works</p><h2 style="margin-top:10px">Four steps, no surprises.</h2></div>
+<p>Most projects follow the same path. If something in the data changes the plan, you hear about it before any extra time is spent.</p>
+</div>
+<div class="steps">
+<div class="step"><span class="n">01</span><h3>A 20-minute call</h3><p>Your study design, the question, what has already been done. I tell you honestly if the data can answer it.</p></div>
+<div class="step"><span class="n">02</span><h3>Quote and agreement</h3><p>Fixed scope and price, plus an NDA and data processing agreement if you need them.</p></div>
+<div class="step"><span class="n">03</span><h3>Analysis</h3><p>Versioned code, a frozen software environment, and early flags if QC turns up a problem.</p></div>
+<div class="step"><span class="n">04</span><h3>Delivery and walkthrough</h3><p>Report, corrected data, figures, methods text and code, then a call to go through the results.</p></div>
+</div>
+</div>
+</section>
+
+<section id="work">
+<div class="wrap">
+<div class="head">
+<div><p class="kicker">Work</p><h2 style="margin-top:10px">Pipelines behind the service.</h2></div>
+<p>The services are built on pipelines I already use in research. Details of unpublished studies stay confidential; the methods do not.</p>
+</div>
+<div class="work">
+<article>
+<p class="kicker">Lipidomics</p>
+<h3 style="margin-top:8px">Lipidomics analysis pipeline</h3>
+<p class="desc">Maintained for a lipidomics research group at the University of Manitoba, where I also train students to run it. Covers QC, normalization, statistics and pathway-level reporting.</p>
+<p class="meta">R · Python · LC-MS feature tables</p>
+</article>
+<article>
+<p class="kicker">Raman / SERS</p>
+<h3 style="margin-top:8px">Spectra-to-classifier pipeline</h3>
+<p class="desc">Preprocessing (baseline, cosmic rays, SNV and MSC normalization), dimensionality reduction and machine learning classification of plasma spectra, with a command-line inference tool for new samples.</p>
+<p class="meta">Python · scikit-learn · patient-level validation</p>
+</article>
+<article>
+<p class="kicker">Teaching</p>
+<h3 style="margin-top:8px">Omics Field Guide</h3>
+<p class="desc">An open learning site I wrote for researchers starting out in omics data analysis, now being adapted for use by a research group.</p>
+<p class="meta">Open resource · GitHub Pages</p>
+</article>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap about">
+<div>
+<p class="kicker">About</p>
+<h2 style="margin-top:10px;margin-bottom:22px">Hi, I'm Kianoosh.</h2>
+<p>I'm a bioinformatician and PhD student in Biomedical Engineering at Toronto Metropolitan University, working on multi-omics data analysis. Before that I did an MSc in Bioinformatics, building deep learning models for 3D OCT imaging, and a BSc in Cellular and Molecular Biology.</p>
+<p>QCurve exists for one problem: good experiments let down by analysis nobody had time to check. Batch effects mistaken for biology, accuracy inflated by data leakage, figures nobody can reproduce. Catching those is slow, careful work, and it is what every project here starts with.</p>
+<p>You work directly with me, not an account manager.</p>
+</div>
+<div class="facts">
+<div><b>Peer review</b>BBA: Molecular Basis of Disease; Analytical Biochemistry</div>
+<div><b>Research</b>Multi-omics analysis (PhD, TMU); lipidomics bioinformatician, University of Manitoba (volunteer)</div>
+<div><b>Training</b>MSc Bioinformatics · BSc Cellular and Molecular Biology</div>
+<div><b>Profiles</b><a href="https://orcid.org/0000-0002-7423-7348">ORCID</a> · <a href="https://www.linkedin.com/in/kianooshnaghibzadeh">LinkedIn</a></div>
+</div>
+</div>
+</section>
+
+<section id="faq">
+<div class="wrap">
+<div class="head">
+<div><p class="kicker">Questions</p><h2 style="margin-top:10px">Before you ask.</h2></div>
+<div>
+<details><summary>Do you run samples or do sample preparation?</summary><p>No. QCurve is analysis only. If you still need data acquired, I can suggest core facilities and help you design the run order and QC injections so the data is easier to analyze later.</p></details>
+<details><summary>Will you sign an NDA?</summary><p>Yes, before you share any data. Every project also has a short data processing agreement covering storage, access and deletion.</p></details>
+<details><summary>Who owns the results and code?</summary><p>You do. You receive the report, data, figures and the code used to produce them. I keep nothing for reuse without your written permission.</p></details>
+<details><summary>What happens to my data afterwards?</summary><p>It is kept in an encrypted environment during the project and deleted 30 days after delivery, unless you ask for a different period.</p></details>
+<details><summary>What if the data cannot answer my question?</summary><p>Then you hear that early, with the reasons and what would fix it. An honest no is cheaper than a weak paper.</p></details>
+</div>
+</div>
+</div>
+</section>
+
+<section id="contact" style="border-top:0;padding-top:20px">
+<div class="wrap">
+<div class="contact">
+<div>
+<p class="kicker" style="color:#9FA39D">Contact</p>
+<h2 style="margin-top:10px">Tell me about your dataset.</h2>
+<p>A short message is enough: the data type, roughly how many samples, and what you need answered. I reply within two business days.</p>
+<p style="margin-top:26px"><a class="btn" href="https://www.linkedin.com/in/kianooshnaghibzadeh">Message me on LinkedIn</a></p>
+</div>
+<ul>
+<li>Based in Toronto, working with groups across Canada and beyond</li>
+<li>Analysis only, research use</li>
+<li><a href="https://orcid.org/0000-0002-7423-7348">ORCID 0000-0002-7423-7348</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<span>© 2026 QCurve Analytics · Toronto, Ontario</span>
+<span>QCurve Analytics is an independent service. Affiliations are listed for background and do not imply endorsement.</span>
+</div>
+</footer>
+</body>
+</html>
